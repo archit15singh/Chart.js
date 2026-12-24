@@ -1,0 +1,79 @@
+{
+  "base": "abc0d4e31255f8df4cc5dd7d93cb046ca2c34d6b",
+  "candidate": "8223eb0d24a16bdb297a40e306ed0cfe3211734f",
+  "allowed_paths": [
+    "test/specs/core.controller.spec.js",
+    "src/core/core.controller.js"
+  ],
+  "regression_paths": [
+    "test/specs/core.controller.spec.js"
+  ],
+  "timeout_seconds": 240,
+  "command": [
+    "bash",
+    "-o",
+    "pipefail",
+    "-c",
+    "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/core.controller.spec.js -t 'stationary pointer' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+  ],
+  "before": {
+    "exit": 1,
+    "contains": "expected [ +0, 8, 8 ]"
+  },
+  "after": {
+    "exit": 0,
+    "contains": "1 passed"
+  },
+  "readiness": {
+    "live_entrypoint": "Stationary pointer after shifting and appending a sample",
+    "setup": {
+      "name": "Install locked dependencies without build scripts",
+      "command": [
+        "bash",
+        "-c",
+        "pnpm install --frozen-lockfile --ignore-scripts --config.strict-dep-builds=false >install.log 2>&1 && echo dependencies-ready"
+      ],
+      "contains": "dependencies-ready"
+    },
+    "controls": [
+      {
+        "kind": "normal",
+        "name": "Programmatic hover",
+        "command": [
+          "bash",
+          "-o",
+          "pipefail",
+          "-c",
+          "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/core.controller.spec.js -t 'should not replace the user set active elements by event replay' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+        ],
+        "contains": "1 passed"
+      },
+      {
+        "kind": "boundary",
+        "name": "Hidden dataset",
+        "command": [
+          "bash",
+          "-o",
+          "pipefail",
+          "-c",
+          "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/core.controller.spec.js -t 'should not leave the hover options on a hovered point of a hidden dataset' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+        ],
+        "contains": "1 passed"
+      }
+    ],
+    "exclusions": {
+      "failure": "No new error path. Hidden datasets and programmatic selection are checked separately."
+    },
+    "suite": {
+      "name": "Chromium and Node suites",
+      "command": [
+        "bash",
+        "-o",
+        "pipefail",
+        "-c",
+        "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless --project unit 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+      ],
+      "contains": "2444 passed"
+    }
+  }
+}

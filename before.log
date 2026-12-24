@@ -1,0 +1,43 @@
+
+ RUN  v5.1.1 [checkout]
+      Running tests with seed "1798089227424"
+
+ ❯ |chromium| test/specs/core.controller.spec.js (136 tests | 1 failed | 135 skipped) 108ms
+   ❯ Chart (136)
+     ❯ hidden data is not active (24)
+       × moves hover to the new point under a stationary pointer after a shift 108ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |chromium| test/specs/core.controller.spec.js > Chart > hidden data is not active > moves hover to the new point under a stationary pointer after a shift
+AssertionError: expected [ +0, 8, 8 ] to deeply equal [ +0, +0, 8 ]
+
+Failure screenshot:
+  - .vitest/attachments/failure-screenshots/core.controller.spec.js/Chart---hidden-data-is-not-active---moves-hover-to-the-new-point-under-a-stationary-pointer-after-a-shift.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    0,[22m
+[32m-   0,[39m
+[31m+   8,[39m
+[2m    8,[22m
+[2m  ][22m
+
+ ❯ test/specs/core.controller.spec.js:3223:57
+    3221|       chart.update();
+    3222|
+    3223|       expect(points.map(point => point.options.radius)).toEqual([0, 0,…
+       |                                                         ^
+    3224|       expect(points.map(point => point.active)).toEqual([false, false,…
+    3225|       expect(chart.getActiveElements()[0].element).toBe(points[2]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 135 skipped (136)
+   Start at  10:43:47
+   Duration  489ms (worker 39%, tests 32%, setup 26%, import 2%)
+

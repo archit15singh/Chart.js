@@ -1,0 +1,164 @@
+{
+  "base": "abc0d4e31255f8df4cc5dd7d93cb046ca2c34d6b",
+  "candidate": "8223eb0d24a16bdb297a40e306ed0cfe3211734f",
+  "contract_sha256": "fb6ec63c867b2100973900638228e2e1d4ef348fd9986b50d4d47c72ba5ca3fe",
+  "regression_paths": [
+    "test/specs/core.controller.spec.js"
+  ],
+  "command": [
+    "bash",
+    "-o",
+    "pipefail",
+    "-c",
+    "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/core.controller.spec.js -t 'stationary pointer' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+  ],
+  "before": {
+    "exit": 1,
+    "expected_exit": 1,
+    "signal": "expected [ +0, 8, 8 ]",
+    "signal_observed": true,
+    "log": "before.log",
+    "log_sha256": "1671be1a7139ec02ed6780fca08791e194b7268f2cd634127851a319276d7a95",
+    "passed": true
+  },
+  "after": {
+    "exit": 0,
+    "expected_exit": 0,
+    "signal": "1 passed",
+    "signal_observed": true,
+    "log": "after.log",
+    "log_sha256": "ebfe0900e61434af68be0ac634b09b4a7ac03b694a5ee43b511afb92ab2bca5f",
+    "passed": true
+  },
+  "readiness": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "live_entrypoint": "Stationary pointer after shifting and appending a sample",
+    "setup": {
+      "baseline": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "dependencies-ready",
+        "signal_observed": true,
+        "log": "baseline-setup.log",
+        "log_sha256": "886e55cd1460b1c16428ad4805a482e408ddb0bc58a7f784dbc4825bd92cf776",
+        "passed": true,
+        "name": "Install locked dependencies without build scripts",
+        "command": [
+          "bash",
+          "-c",
+          "pnpm install --frozen-lockfile --ignore-scripts --config.strict-dep-builds=false >install.log 2>&1 && echo dependencies-ready"
+        ]
+      },
+      "candidate": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "dependencies-ready",
+        "signal_observed": true,
+        "log": "candidate-setup.log",
+        "log_sha256": "886e55cd1460b1c16428ad4805a482e408ddb0bc58a7f784dbc4825bd92cf776",
+        "passed": true,
+        "name": "Install locked dependencies without build scripts",
+        "command": [
+          "bash",
+          "-c",
+          "pnpm install --frozen-lockfile --ignore-scripts --config.strict-dep-builds=false >install.log 2>&1 && echo dependencies-ready"
+        ]
+      }
+    },
+    "controls": {
+      "baseline": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-1.log",
+          "log_sha256": "ff3e73234daad61286ee53702ab2d728a6020b08ec915533daf1f87170520d40",
+          "passed": true,
+          "name": "Programmatic hover",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/core.controller.spec.js -t 'should not replace the user set active elements by event replay' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-2.log",
+          "log_sha256": "58de165e1417c78a0463306f1b266443337e706cf2046b83723e689929c0d806",
+          "passed": true,
+          "name": "Hidden dataset",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/core.controller.spec.js -t 'should not leave the hover options on a hovered point of a hidden dataset' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-1.log",
+          "log_sha256": "b8410cc971472f2771a730406e6357b73d2a968049b6b0ce7a59907a93cfa6fc",
+          "passed": true,
+          "name": "Programmatic hover",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/core.controller.spec.js -t 'should not replace the user set active elements by event replay' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-2.log",
+          "log_sha256": "e7306b7df0bf5ce914882ede0207eb1076effe34926fb3763f06386e6359c780",
+          "passed": true,
+          "name": "Hidden dataset",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/core.controller.spec.js -t 'should not leave the hover options on a hovered point of a hidden dataset' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+          ]
+        }
+      ]
+    },
+    "suite": {
+      "exit": 0,
+      "expected_exit": 0,
+      "signal": "2444 passed",
+      "signal_observed": true,
+      "log": "suite.log",
+      "log_sha256": "968574d2bda11113f9674bbd9e16dc870f3f1b9d7517ddb8a9a8bbde59fc9287",
+      "passed": true,
+      "name": "Chromium and Node suites",
+      "command": [
+        "bash",
+        "-o",
+        "pipefail",
+        "-c",
+        "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless --project unit 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+      ]
+    },
+    "exclusions": {
+      "failure": "No new error path. Hidden datasets and programmatic selection are checked separately."
+    }
+  },
+  "verdict": "verified"
+}
