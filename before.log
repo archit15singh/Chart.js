@@ -1,0 +1,43 @@
+
+ RUN  v5.1.1 [checkout]
+      Running tests with seed "1798086208039"
+
+ ❯ |chromium| test/specs/controller.line.spec.js (44 tests | 1 failed | 43 skipped) 106ms
+   ❯ Chart.controllers.line (44)
+     ❯ line segments crossing the index scale bounds (10)
+       × should use only the part of a straight line inside the bounds 105ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |chromium| test/specs/controller.line.spec.js > Chart.controllers.line > line segments crossing the index scale bounds > should use only the part of a straight line inside the bounds
+AssertionError: expected { min: Infinity, max: -Infinity } to deeply equal { min: 50, max: 70 }
+
+Failure screenshot:
+  - .vitest/attachments/failure-screenshots/controller.line.spec.js/Chart-controllers-line---line-segments-crossing-the-index-scale-bounds---should-use-only-the-part-of-a-straight-line-inside-the-bounds.png
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "max": 70,[39m
+[32m-   "min": 50,[39m
+[31m+   "max": -Infinity,[39m
+[31m+   "min": Infinity,[39m
+[2m  }[22m
+
+ ❯ test/specs/controller.line.spec.js:1060:58
+    1058|       const chart = createChart([{x: -50, y: 80}, {x: 150, y: 40}]);
+    1059|       const controller = chart.getDatasetMeta(0).controller;
+    1060|       expect(controller.getMinMax(chart.scales.y, true)).toEqual({min:…
+       |                                                          ^
+    1061|       chart.options.scales.x.max = 50;
+    1062|       chart.update();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 43 skipped (44)
+   Start at  09:53:28
+   Duration  487ms (worker 40%, tests 32%, setup 27%, import 1%)
+

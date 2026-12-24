@@ -1,0 +1,164 @@
+{
+  "base": "abc0d4e31255f8df4cc5dd7d93cb046ca2c34d6b",
+  "candidate": "7e6802de24114649994b498abf9f6ea4e7f6d373",
+  "contract_sha256": "8a16c956443d92a955314629c117c56436fc507ecca919324cafd0d692b26489",
+  "regression_paths": [
+    "test/specs/controller.line.spec.js"
+  ],
+  "command": [
+    "bash",
+    "-o",
+    "pipefail",
+    "-c",
+    "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/controller.line.spec.js -t 'should use only the part of a straight line' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+  ],
+  "before": {
+    "exit": 1,
+    "expected_exit": 1,
+    "signal": "expected { min: Infinity, max: -Infinity }",
+    "signal_observed": true,
+    "log": "before.log",
+    "log_sha256": "cbddd306e27252e5616db31862ce80efbb5be0a8eed835cda3a967408f7d895d",
+    "passed": true
+  },
+  "after": {
+    "exit": 0,
+    "expected_exit": 0,
+    "signal": "1 passed",
+    "signal_observed": true,
+    "log": "after.log",
+    "log_sha256": "5f78f649477577b725e1972a99afeca6c413cccc3936b76d0d005fb998c25427",
+    "passed": true
+  },
+  "readiness": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "live_entrypoint": "Visible y range for x = 0 to 100",
+    "setup": {
+      "baseline": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "dependencies-ready",
+        "signal_observed": true,
+        "log": "baseline-setup.log",
+        "log_sha256": "886e55cd1460b1c16428ad4805a482e408ddb0bc58a7f784dbc4825bd92cf776",
+        "passed": true,
+        "name": "Install locked dependencies without build scripts",
+        "command": [
+          "bash",
+          "-c",
+          "pnpm install --frozen-lockfile --ignore-scripts --config.strict-dep-builds=false >install.log 2>&1 && echo dependencies-ready"
+        ]
+      },
+      "candidate": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "dependencies-ready",
+        "signal_observed": true,
+        "log": "candidate-setup.log",
+        "log_sha256": "886e55cd1460b1c16428ad4805a482e408ddb0bc58a7f784dbc4825bd92cf776",
+        "passed": true,
+        "name": "Install locked dependencies without build scripts",
+        "command": [
+          "bash",
+          "-c",
+          "pnpm install --frozen-lockfile --ignore-scripts --config.strict-dep-builds=false >install.log 2>&1 && echo dependencies-ready"
+        ]
+      }
+    },
+    "controls": {
+      "baseline": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-1.log",
+          "log_sha256": "628f91476b5ceb408420c4c12671073d3fa561061586c2c9569101cf0b08eeb5",
+          "passed": true,
+          "name": "Visible points on update",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/controller.line.spec.js -t 'should correctly calc visible points' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "baseline-control-2.log",
+          "log_sha256": "271029e5daa192bb1bfce3ce1b400f738fcb9b8c52c35030b1c12764d93ba229",
+          "passed": true,
+          "name": "Do not bridge a missing value",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/controller.line.spec.js -t 'should not extend the range across a missing value' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-1.log",
+          "log_sha256": "b1a6ac72e964b52e381192ff814e8ed2730955a9433b6960d3fb3bea26fa0a85",
+          "passed": true,
+          "name": "Visible points on update",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/controller.line.spec.js -t 'should correctly calc visible points' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "1 passed",
+          "signal_observed": true,
+          "log": "candidate-control-2.log",
+          "log_sha256": "6711aadf43d54a811ca5e49411d817b520b84f0951ca95d66f5fc55a69fc76c1",
+          "passed": true,
+          "name": "Do not bridge a missing value",
+          "command": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless test/specs/controller.line.spec.js -t 'should not extend the range across a missing value' 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+          ]
+        }
+      ]
+    },
+    "suite": {
+      "exit": 0,
+      "expected_exit": 0,
+      "signal": "2453 passed",
+      "signal_observed": true,
+      "log": "suite.log",
+      "log_sha256": "b948529b080b882130cd4cfafb78212f948ab9bba02c2921afc37ad91c91dbb7",
+      "passed": true,
+      "name": "Chromium and Node suites",
+      "command": [
+        "bash",
+        "-o",
+        "pipefail",
+        "-c",
+        "NO_COLOR=1 node_modules/.bin/vitest run --project chromium --browser.headless --project unit 2>&1 | sed -E 's# /.*adl-replay-[^ ]+# [checkout]#g'"
+      ]
+    },
+    "exclusions": {
+      "failure": "No new error path. Missing values and skipped segments are covered."
+    }
+  },
+  "verdict": "verified"
+}

@@ -1,0 +1,10 @@
+
+ RUN  v5.1.1 [checkout]
+      Running tests with seed "1798086218137"
+
+
+ Test Files  66 passed (66)
+      Tests  2453 passed (2453)
+   Start at  09:53:38
+   Duration  11.49s (tests 66%, transform 14%, setup 9%, worker 8%, import 4%)
+
